@@ -1,0 +1,243 @@
+/* ResuméAI Content Script Styles */
+
+#resumeai-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+#resumeai-fab.resumeai-fab-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+.resumeai-fab-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #e2e8f0;
+  padding: 10px 16px;
+  border-radius: 40px;
+  cursor: pointer;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.resumeai-fab-inner:hover {
+  transform: scale(1.04);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.45), 0 0 0 1px rgba(100, 200, 255, 0.2);
+}
+
+.resumeai-fab-inner svg {
+  flex-shrink: 0;
+  color: #60a5fa;
+}
+
+#resumeai-banner {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  background: #0f172a;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  animation: resumeai-slide-down 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+#resumeai-banner.resumeai-banner-fade {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.resumeai-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  color: #e2e8f0;
+  font-size: 13px;
+}
+
+.resumeai-banner-icon {
+  font-size: 18px;
+}
+
+.resumeai-banner-text strong {
+  color: #60a5fa;
+}
+
+.resumeai-banner-btn {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  margin-left: 8px;
+}
+
+.resumeai-toast {
+  position: fixed;
+  bottom: 80px;
+  right: 24px;
+  z-index: 2147483647;
+  background: #0f172a;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  opacity: 0;
+  transform: translateX(20px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 280px;
+}
+
+.resumeai-toast.resumeai-toast-show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.resumeai-toast span {
+  font-size: 20px;
+}
+
+.resumeai-toast strong {
+  display: block;
+  color: #22c55e;
+  margin-bottom: 2px;
+}
+
+.resumeai-toast small {
+  color: #94a3b8;
+}
+
+#resumeai-quick-match {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  backdrop-filter: blur(4px);
+}
+
+.resumeai-qm-card {
+  background: #0f172a;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 32px;
+  text-align: center;
+  color: #e2e8f0;
+  min-width: 280px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+.resumeai-qm-close {
+  position: absolute;
+  top: 12px; right: 12px;
+  background: transparent;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.resumeai-qm-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(96,165,250,0.2);
+  border-top-color: #60a5fa;
+  border-radius: 50%;
+  animation: resumeai-spin 0.8s linear infinite;
+  margin: 0 auto 16px;
+}
+
+.resumeai-qm-score {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.resumeai-qm-verdict {
+  font-size: 16px;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 16px;
+}
+
+.resumeai-qm-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.resumeai-kw-found {
+  background: rgba(34,197,94,0.15);
+  color: #22c55e;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.resumeai-kw-missing {
+  background: rgba(239,68,68,0.15);
+  color: #ef4444;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.resumeai-qm-tip {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0;
+}
+
+.resumeai-highlight-banner {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: linear-gradient(90deg, #1e40af, #1d4ed8);
+  color: white;
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+@keyframes resumeai-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes resumeai-slide-down {
+  from { opacity: 0; transform: translateX(-50%) translateY(-16px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}

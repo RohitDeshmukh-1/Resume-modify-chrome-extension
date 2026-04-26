@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResumePilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+<!-- ═══════════════════ HEADER ════════════════════════ -->
+<header class="header">
+  <div class="header-brand">
+    <div class="header-logo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14,2 14,8 20,8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+        <line x1="10" y1="9" x2="8" y2="9"/>
+      </svg>
+    </div>
+    <div>
+      <div class="header-title">Resume<span class="accent">Pilot</span></div>
+      <div class="header-sub">AI Resume Tailoring Engine</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" id="btn-history" title="History">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-settings" title="Settings">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ═══════════════════ MAIN VIEWS ════════════════════ -->
+<main class="main">
+
+  <!-- ── VIEW: SETTINGS ─────────────────────────────── -->
+  <section id="view-settings" class="view hidden">
+    <h2 class="view-title">Settings</h2>
+
+    <div class="form-group">
+      <label class="form-label">Groq API Key</label>
+      <div class="input-wrap">
+        <input type="password" id="input-apikey" class="input" placeholder="gsk_..." autocomplete="off" />
+        <button class="input-eye" id="btn-toggle-key" title="Show/hide key">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <p class="form-hint">Get your free key at <a href="https://console.groq.com" target="_blank">console.groq.com</a> · Model: llama-3.3-70b-versatile</p>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Your Name <span class="muted">(for cover letters)</span></label>
+      <input type="text" id="input-username" class="input" placeholder="Jane Smith" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Default Tone</label>
+      <select id="input-tone" class="input">
+        <option value="professional">Professional</option>
+        <option value="confident and assertive">Confident & Assertive</option>
+        <option value="warm and personable">Warm & Personable</option>
+        <option value="technical and precise">Technical & Precise</option>
+        <option value="startup-friendly and energetic">Startup-Friendly</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">GitHub Username</label>
+      <input type="text" id="input-github-username" class="input" placeholder="your-github-username" />
+      <p class="form-hint">Used to fetch your public repositories and tailor projects to the JD.</p>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">GitHub Sign-In</label>
+      <div class="resume-upload-row">
+        <button class="btn-secondary" id="btn-github-login" type="button">Sign In With GitHub</button>
+        <button class="btn-secondary" id="btn-github-disconnect" type="button">Disconnect</button>
+        <span id="github-auth-status" class="upload-status muted">Not connected</span>
+      </div>
+      <p class="form-hint">Sign in once to auto-fill account + access token for repo scanning.</p>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">GitHub Token <span class="muted">(optional)</span></label>
+      <div class="input-wrap">
+        <input type="password" id="input-github-token" class="input" placeholder="github_pat_..." autocomplete="off" />
+        <button class="input-eye" id="btn-toggle-github-token" title="Show/hide token">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <p class="form-hint">Token enables private repos and higher rate limits. Fine-grained read-only token recommended.</p>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Master Resume</label>
+      <div class="resume-upload-row">
+        <button class="btn-secondary" id="btn-upload-pdf" type="button">Upload Resume PDF</button>
+        <input id="input-resume-pdf" type="file" accept="application/pdf,.pdf" class="hidden-file-input" />
+        <span id="pdf-upload-status" class="upload-status muted">No PDF selected</span>
+      </div>
+      <textarea id="input-master-resume" class="input textarea-lg" placeholder="Paste your full master resume here. This is the base document ResumePilot will tailor for each job.&#10;&#10;Include all your experience, skills, projects, and achievements."></textarea>
+      <div class="resume-stats" id="resume-stats"></div>
+    </div>
+
+    <div class="settings-actions">
+      <button class="btn-secondary" id="btn-clear-resume">Clear Resume</button>
+      <button class="btn-primary" id="btn-save-settings">Save Settings</button>
+    </div>
+
+    <div class="save-indicator hidden" id="save-indicator">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>
+      Settings saved
+    </div>
+  </section>
+
+  <!-- ── VIEW: HISTORY ──────────────────────────────── -->
+  <section id="view-history" class="view hidden">
+    <div class="view-header">
+      <h2 class="view-title">History</h2>
+      <button class="btn-ghost-sm" id="btn-clear-history">Clear All</button>
+    </div>
+    <div id="history-list" class="history-list">
+      <div class="empty-state">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+        <p>No history yet.<br/>Tailor your first resume to get started.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── VIEW: MAIN (DEFAULT) ───────────────────────── -->
+  <section id="view-main" class="view">
+
+    <!-- Job Description Input -->
+    <div class="section-card" id="card-jd">
+      <div class="section-header">
+        <div class="section-label">
+          <div class="section-dot"></div>
+          Job Description
+        </div>
+        <div class="jd-actions">
+          <button class="chip-btn" id="btn-paste-jd">Paste</button>
+          <button class="chip-btn active" id="btn-capture-tab">Capture Tab</button>
+        </div>
+      </div>
+
+      <textarea id="input-jd" class="input textarea-md" placeholder="Paste or capture the job description…&#10;&#10;ResumePilot will extract key requirements, keywords, and tailor your resume automatically."></textarea>
+
+      <div id="site-support-note" class="tab-description muted hidden">
+        In-page auto-capture UI is limited on this domain. Use Paste or Capture Tab from the popup.
+      </div>
+
+      <div class="jd-meta hidden" id="jd-meta">
+        <span class="jd-meta-item" id="jd-chars">0 chars</span>
+        <span class="jd-meta-sep">·</span>
+        <span class="jd-meta-item" id="jd-words">0 words</span>
+        <span class="jd-meta-sep">·</span>
+        <button class="jd-analyze-btn" id="btn-analyze-jd">⚡ Analyze JD</button>
+      </div>
+    </div>
+
+    <div class="section-card hidden" id="github-match-panel">
+      <div class="section-header">
+        <div class="section-label">
+          <div class="section-dot"></div>
+          GitHub JD Match
+        </div>
+        <button class="chip-btn" id="btn-match-github">Match Projects</button>
+      </div>
+      <label class="form-label-sm" style="display:flex;align-items:center;gap:6px;">
+        <input type="checkbox" id="input-use-github" checked />
+        Include matched GitHub projects and skills while tailoring
+      </label>
+      <div id="github-match-summary" class="tab-description muted">No project matches yet.</div>
+      <div id="github-match-list" class="analysis-chips"></div>
+    </div>
+
+    <!-- JD Analysis Panel -->
+    <div class="analysis-panel hidden" id="analysis-panel">
+      <div class="analysis-loading" id="analysis-loading">
+        <div class="spinner"></div>
+        <span>Analyzing job description…</span>
+      </div>
+      <div class="analysis-result hidden" id="analysis-result">
+        <div class="analysis-chips" id="analysis-chips"></div>
+        <div class="ats-keywords" id="ats-keywords"></div>
+      </div>
+    </div>
+
+    <!-- Action Tabs -->
+    <div class="action-tabs" id="action-tabs">
+      <button class="tab active" data-tab="tailor">Tailor Resume</button>
+      <button class="tab" data-tab="cover">Cover Letter</button>
+      <button class="tab" data-tab="ats">ATS Score</button>
+      <button class="tab" data-tab="skills">Skill Gap</button>
+      <button class="tab" data-tab="interview">Interview Prep</button>
+    </div>
+
+    <!-- ─ TAB: TAILOR RESUME ─ -->
+    <div class="tab-content active" id="tab-tailor">
+      <div class="resume-source-row">
+        <div class="resume-source-label" id="resume-source-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+          Master Resume
+        </div>
+        <button class="chip-btn" id="btn-edit-resume">Edit</button>
+      </div>
+      <button class="btn-primary btn-full" id="btn-tailor-resume">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Tailor My Resume
+      </button>
+    </div>
+
+    <!-- ─ TAB: COVER LETTER ─ -->
+    <div class="tab-content hidden" id="tab-cover">
+      <div class="form-group-inline">
+        <input type="text" id="input-company" class="input" placeholder="Company name" />
+      </div>
+      <button class="btn-primary btn-full" id="btn-gen-cover">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Generate Cover Letter
+      </button>
+    </div>
+
+    <!-- ─ TAB: ATS SCORE ─ -->
+    <div class="tab-content hidden" id="tab-ats">
+      <p class="tab-description">Run your master resume against this job description through our ATS simulator.</p>
+      <button class="btn-primary btn-full" id="btn-ats-score">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+        Calculate ATS Score
+      </button>
+    </div>
+
+    <!-- ─ TAB: SKILL GAP ─ -->
+    <div class="tab-content hidden" id="tab-skills">
+      <p class="tab-description">Identify what skills you have, what's missing, and how to bridge the gap.</p>
+      <button class="btn-primary btn-full" id="btn-skill-gap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Analyze Skill Gap
+      </button>
+    </div>
+
+    <!-- ─ TAB: INTERVIEW PREP ─ -->
+    <div class="tab-content hidden" id="tab-interview">
+      <div class="form-group-inline">
+        <label class="form-label-sm">Number of questions</label>
+        <input type="number" id="input-num-questions" class="input input-sm" value="8" min="3" max="20" />
+      </div>
+      <button class="btn-primary btn-full" id="btn-interview-prep">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Generate Interview Questions
+      </button>
+    </div>
+
+    <!-- ─ RESULT AREA ─ -->
+    <div class="result-area hidden" id="result-area">
+      <div class="result-loading hidden" id="result-loading">
+        <div class="loading-animation">
+          <div class="loading-bar"></div>
+          <div class="loading-bar"></div>
+          <div class="loading-bar"></div>
+        </div>
+        <span id="loading-text">Processing…</span>
+      </div>
+
+      <div class="result-content hidden" id="result-content">
+        <div class="result-header">
+          <span class="result-badge" id="result-badge">Result</span>
+          <div class="result-tools">
+            <select id="download-format" class="input input-sm" title="Download format">
+              <option value="txt">TXT</option>
+              <option value="docx">DOCX</option>
+              <option value="pdf">PDF</option>
+            </select>
+            <button class="tool-btn" id="btn-copy" title="Copy to clipboard">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+            <button class="tool-btn" id="btn-download" title="Download as text">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download
+            </button>
+            <button class="tool-btn" id="btn-save-version" title="Save this version">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17,21 17,13 7,13 7,21"/><polyline points="7,3 7,8 15,8"/></svg>
+              Save
+            </button>
+          </div>
+        </div>
+        <div id="result-text" class="result-text"></div>
+      </div>
+
+      <!-- ATS Score Display -->
+      <div class="ats-display hidden" id="ats-display"></div>
+
+      <!-- Skill Gap Display -->
+      <div class="skillgap-display hidden" id="skillgap-display"></div>
+
+      <!-- Interview Questions Display -->
+      <div class="interview-display hidden" id="interview-display"></div>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- ═══════════════════ STATUS BAR ════════════════════ -->
+<div class="status-bar" id="status-bar">
+  <div class="status-dot" id="status-dot"></div>
+  <span id="status-text">Ready</span>
+</div>
+
+<!-- ═══════════════════ MODALS ════════════════════════ -->
+
+<!-- No Resume Modal -->
+<div class="modal-overlay hidden" id="modal-no-resume">
+  <div class="modal">
+    <div class="modal-icon">📄</div>
+    <h3 class="modal-title">No Resume Found</h3>
+    <p class="modal-body">Please add your master resume in Settings before tailoring.</p>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="modal-no-resume-cancel">Cancel</button>
+      <button class="btn-primary" id="modal-no-resume-goto">Go to Settings</button>
+    </div>
+  </div>
+</div>
+
+<!-- No API Key Modal -->
+<div class="modal-overlay hidden" id="modal-no-key">
+  <div class="modal">
+    <div class="modal-icon">🔑</div>
+    <h3 class="modal-title">API Key Required</h3>
+    <p class="modal-body">Add your Groq API key in Settings to use ResumePilot features.</p>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="modal-no-key-cancel">Cancel</button>
+      <button class="btn-primary" id="modal-no-key-goto">Go to Settings</button>
+    </div>
+  </div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
